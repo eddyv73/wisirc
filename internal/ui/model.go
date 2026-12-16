@@ -148,6 +148,7 @@ type Model struct {
 	history []string
 	histPos int
 	comp    *completion
+	sugg    suggState // command list while typing "/"
 
 	menu    *Menu
 	overlay *textOverlay

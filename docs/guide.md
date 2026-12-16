@@ -44,6 +44,7 @@ The first time you run wisirc (there is no `config.toml` yet), a short setup ope
 | `PgUp` / `PgDn` | Scroll the history |
 | `↑` / `↓` | History of what you typed |
 | `Tab` | Complete nick |
+| `/` | List the commands: keep typing to filter (`/w` → `/whois`), `↑`/`↓` to choose, `Tab` or `Enter` to pick (a command without arguments runs right away), `Esc` to hide. Also works from the dashboard |
 | `Esc` | Close menu or panel |
 | `Ctrl+C` | Quit |
 

@@ -76,6 +76,9 @@ func (m *Model) handleClick(ms tea.Mouse) tea.Cmd {
 		}
 		return nil
 	}
+	if ms.Button == tea.MouseLeft && m.clickSuggestion(ms.X, ms.Y) {
+		return nil
+	}
 	l := m.Layout()
 	zone := l.Hit(ms.X, ms.Y)
 	if m.dash != nil {

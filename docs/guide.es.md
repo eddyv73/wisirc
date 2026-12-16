@@ -44,6 +44,7 @@ La primera vez que ejecutas wisirc (todavía no hay `config.toml`) se abre una c
 | `PgUp` / `PgDn` | Desplazar el historial |
 | `↑` / `↓` | Historial de lo que escribiste |
 | `Tab` | Completar nick |
+| `/` | Lista los comandos: sigue escribiendo para filtrar (`/w` → `/whois`), `↑`/`↓` para elegir, `Tab` o `Enter` para completarlo (un comando sin argumentos se ejecuta al momento), `Esc` para ocultarla. Funciona también desde el panel |
 | `Esc` | Cerrar menú o panel |
 | `Ctrl+C` | Salir |
 

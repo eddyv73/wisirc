@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.4-rc.1
+
+- Typing `/` lists the commands with their arguments and a short
+  description; keep typing to filter (`/w` → `/whois`, aliases too), pick
+  with ↑/↓ and Tab or Enter, or click one. A command without arguments runs
+  right away; Esc hides the list. `/` on the dashboard starts a command.
+- The README links to GitHub Sponsors (also the Sponsor button on the repo).
+
 ## v0.4.3
 
 - Fixed: ≡ → Edit config did nothing (the screen just flickered) when

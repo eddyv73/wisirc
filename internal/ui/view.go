@@ -83,6 +83,7 @@ func (m *Model) render() string {
 		rows[y] = fit(b.String(), m.w)
 	}
 	out := strings.Join(rows, "\n")
+	out = m.renderSuggestions(out, l)
 	if m.menu != nil {
 		m.menu.Scroll(m.menuH())
 		r := m.menu.Rect(m.w, m.menuH())

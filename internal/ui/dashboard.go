@@ -124,6 +124,10 @@ func (m *Model) dashKey(msg tea.KeyPressMsg) tea.Cmd {
 	switch msg.String() {
 	case "esc", "f2", "q":
 		m.dash = nil
+	case "/": // start a command: leave the dashboard with the list open
+		m.dash = nil
+		m.input.SetValue("/")
+		m.input.CursorEnd()
 	case "ctrl+c":
 		return m.quit("")
 	case "left", "h":

@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/github/go-mod/go-version/eddyv73/wisirc?style=flat-square&color=4fc3d9" alt="Go version">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-6ea8ff?style=flat-square" alt="macOS and Linux">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/eddyv73/wisirc?style=flat-square&color=b38cff" alt="MIT license"></a>
+  <a href="https://github.com/sponsors/eddyv73"><img src="https://img.shields.io/github/sponsors/eddyv73?style=flat-square&color=ea4aaa&label=sponsor&logo=githubsponsors&logoColor=white" alt="sponsor"></a>
 </p>
 
 <p align="center"><a href="#install">Install</a> · <a href="#features">Features</a> · <a href="#themes">Themes</a> · <a href="#tour">Tour</a> · <a href="docs/guide.md">Guide</a> · <a href="README.es.md">Español</a></p>
@@ -195,6 +196,10 @@ The <a href="docs/guide.md"><b>guide</b></a> covers everything by topic, and <co
 ## Contributing
 
 Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+
+## Support wisirc
+
+wisirc is free and stays free. If it is useful to you, you can support its development on [GitHub Sponsors](https://github.com/sponsors/eddyv73) 💖. Stars, bug reports and ideas help too.
 
 ## License
 

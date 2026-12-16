@@ -78,6 +78,12 @@ func (m *Model) handleKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.dashKey(msg)
 	}
 
+	if handled, run := m.suggestKey(key); handled {
+		if run {
+			return m.submit()
+		}
+		return nil
+	}
 	switch key {
 	case "ctrl+c":
 		return m.quit("")
@@ -401,6 +407,7 @@ func helpText() []string {
 		i18n.T("  PgUp / PgDn        scroll the history"),
 		i18n.T("  ↑ / ↓              history of what you typed"),
 		i18n.T("  Tab                complete nick"),
+		i18n.T("  /                  list the commands; type to filter, Tab or Enter to pick"),
 		i18n.T("  Esc                close menu or panel"),
 		"",
 		"Mouse",
