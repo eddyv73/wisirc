@@ -38,17 +38,22 @@ The first time you run wisirc (there is no `config.toml` yet), a short setup ope
 | Key | Action |
 |---|---|
 | `F1` | Main menu |
-| `Alt+1..9` | Go to buffer N |
+| `Ctrl+K` | Quick switcher: type part of a channel, private chat or server name, `↑`/`↓` to choose, `Enter` to go. Your half-written message stays in the input |
+| `Alt+1..9` / `Ctrl+1..9` | Go to buffer N, the small number next to it in the sidebar (`0` is the tenth) |
 | `Ctrl+N` / `Ctrl+P` (or `Alt+→` / `Alt+←`) | Next / previous buffer |
 | `Alt+A` | Next buffer with activity (mentions first) |
 | `PgUp` / `PgDn` | Scroll the history |
 | `↑` / `↓` | History of what you typed |
 | `Tab` | Complete nick |
 | `/` | List the commands: keep typing to filter (`/w` → `/whois`), `↑`/`↓` to choose, `Tab` or `Enter` to pick (a command without arguments runs right away), `Esc` to hide. Also works from the dashboard |
+| `F2` | Dashboard |
+| `F3` | Menu of the active channel or server, the one a right click opens. With a nick typed in the input (`Tab` completes it), the menu of that nick |
 | `Esc` | Close menu or panel |
 | `Ctrl+C` | Quit |
 
-Commands: `/join`, `/part`, `/msg`, `/query`, `/me`, `/nick`, `/whois`, `/topic`, `/kick`, `/ban`, `/mode`, `/quit`, `/connect`, `/close`, `/quote`, `/theme`, `/lang`, `/update`, `/export`, `/help`. To send text that starts with `/`, type `//`.
+Commands: `/join`, `/part`, `/msg`, `/query`, `/me`, `/nick`, `/whois`, `/topic`, `/kick`, `/ban`, `/mode`, `/quit`, `/connect`, `/close`, `/quote`, `/go`, `/theme`, `/lang`, `/update`, `/export`, `/help`. To send text that starts with `/`, type `//`.
+
+**Without a mouse.** Everything has a key: `Ctrl+K` or `/go` (`/ir`) to change channel (`/go 3` by number, `/go dev` by name), `F3` for the menu a right click would open, `F1` for the main menu and `F2` for the dashboard. `Cmd+1..9` on macOS belongs to the terminal (it switches its tabs), so it never reaches wisirc. `Ctrl+1..9` only arrives in terminals with the kitty keyboard protocol (Ghostty, kitty, WezTerm, recent iTerm2). `Alt+1..9` on a Mac needs Option set to send Meta/Esc+ (Terminal → Settings → Profiles → Keyboard, or iTerm2 → Profiles → Keys). `Ctrl+K` works everywhere.
 
 <p align="right"><a href="#top">↑</a></p>
 

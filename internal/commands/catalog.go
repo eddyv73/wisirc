@@ -24,6 +24,7 @@ func Catalog() []Spec {
 		{"connect", []string{"conectar", "server"}, i18n.T("<name|host> [port] [options]"), i18n.T("Connect to a saved server or a new one")},
 		{"dashboard", []string{"panel"}, "", i18n.T("Show the servers dashboard")},
 		{"export", []string{"exportar"}, i18n.T("halloy [file]"), i18n.T("Save your servers as a Halloy config")},
+		{"go", []string{"ir", "buffer"}, i18n.T("[number|name]"), i18n.T("Go to a channel or private chat")},
 		{"help", nil, "", i18n.T("Keys, mouse and commands")},
 		{"join", []string{"j"}, i18n.T("#channel[,#other] [key]"), i18n.T("Join a channel")},
 		{"kick", []string{"k"}, i18n.T("<nick> [reason]"), i18n.T("Kick a nick from this channel")},

@@ -58,6 +58,14 @@ func (m *Model) handleClick(ms tea.Mouse) tea.Cmd {
 		}
 		return nil
 	}
+	if m.picker != nil {
+		if ms.Button == tea.MouseLeft {
+			m.pickerClick(ms.X, ms.Y)
+		} else {
+			m.picker = nil
+		}
+		return nil
+	}
 	if m.menu != nil {
 		menu := *m.menu
 		m.menu = nil

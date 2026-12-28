@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.4.5
+
+Everything from v0.4.5-rc.1, now stable:
+
+- wisirc works without a mouse. **Ctrl+K** opens a quick switcher: type
+  part of a channel, private chat or server name and press Enter; what you
+  were typing stays in the input. `/go` (`/ir`, `/buffer`) does the same
+  from the command line: `/go 3` by number, `/go dev` by name.
+- The sidebar shows the number of each of the first ten buffers, and
+  **Ctrl+1..9** works next to Alt+1..9 in terminals that send it (Ghostty,
+  kitty, WezTerm). The numbers follow what is on screen: a collapsed
+  server's channels are skipped.
+- **F3** opens the menu a right click would: the active channel's or
+  server's, or a nick's if it is typed in the input.
+- The help opens at the top instead of scrolled to its end.
+
+## v0.4.5-rc.1
+
+- wisirc works without a mouse. **Ctrl+K** opens a quick switcher: type
+  part of a channel, private chat or server name and press Enter; what you
+  were typing stays in the input. `/go` (`/ir`, `/buffer`) does the same
+  from the command line: `/go 3` by number, `/go dev` by name.
+- The sidebar shows the number of each of the first ten buffers, and
+  **Ctrl+1..9** works next to Alt+1..9 in terminals that send it (Ghostty,
+  kitty, WezTerm). The numbers follow what is on screen: a collapsed
+  server's channels are skipped.
+- **F3** opens the menu a right click would: the active channel's or
+  server's, or a nick's if it is typed in the input.
+- The help opens at the top instead of scrolled to its end.
+
 ## v0.4.4
 
 Everything from v0.4.4-rc.1, now stable:

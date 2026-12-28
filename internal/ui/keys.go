@@ -25,6 +25,9 @@ func (m *Model) handleKey(msg tea.KeyPressMsg) tea.Cmd {
 	if m.overlay != nil {
 		return m.overlayKey(msg)
 	}
+	if m.picker != nil {
+		return m.pickerKey(msg)
+	}
 	if key == "f2" && m.menu == nil {
 		m.toggleDashboard()
 		return nil
@@ -70,6 +73,17 @@ func (m *Model) handleKey(msg tea.KeyPressMsg) tea.Cmd {
 			return m.quit("")
 		}
 		return nil
+	}
+	if m.admin == nil {
+		switch key {
+		case "ctrl+k":
+			m.openPicker()
+			return nil
+		case "f3":
+			m.dash = nil
+			m.keyMenu()
+			return nil
+		}
 	}
 	if m.admin != nil {
 		return m.adminKey(msg)
@@ -118,10 +132,8 @@ func (m *Model) handleKey(msg tea.KeyPressMsg) tea.Cmd {
 		m.nextActivity()
 		return nil
 	}
-	if len(key) == 5 && strings.HasPrefix(key, "alt+") && key[4] >= '1' && key[4] <= '9' {
-		if order := m.st.Order(); int(key[4]-'1') < len(order) {
-			m.switchTo(order[key[4]-'1'])
-		}
+	if n, ok := digitKey(key); ok {
+		m.goNumber(n)
 		return nil
 	}
 	var cmd tea.Cmd
@@ -295,6 +307,8 @@ func (m *Model) submit() tea.Cmd {
 		return m.startUpdate()
 	case commands.Export:
 		m.exportHalloy(a.Arg)
+	case commands.Go:
+		m.goTo(a.Arg)
 	case commands.Dashboard:
 		if m.dash == nil {
 			m.toggleDashboard()
@@ -401,13 +415,16 @@ func helpText() []string {
 		"",
 		i18n.T("Keyboard"),
 		i18n.T("  F1                 main menu (≡)"),
-		i18n.T("  Alt+1..9           go to buffer N"),
+		i18n.T("  Ctrl+K             go to a channel by name"),
+		i18n.T("  Alt/Ctrl+1..9      go to buffer N (the number in the bar)"),
 		i18n.T("  Ctrl+N / Ctrl+P    next / previous (also Alt+→ / Alt+←)"),
 		i18n.T("  Alt+A              next buffer with activity (mentions first)"),
 		i18n.T("  PgUp / PgDn        scroll the history"),
 		i18n.T("  ↑ / ↓              history of what you typed"),
 		i18n.T("  Tab                complete nick"),
 		i18n.T("  /                  list the commands; type to filter, Tab or Enter to pick"),
+		i18n.T("  F2                 servers dashboard"),
+		i18n.T("  F3                 menu of this channel, or of a typed nick"),
 		i18n.T("  Esc                close menu or panel"),
 		"",
 		"Mouse",
@@ -420,13 +437,15 @@ func helpText() []string {
 		"",
 		i18n.T("Commands"),
 		"  /join /part /msg /query /me /nick /whois /topic /kick /ban",
-		"  /mode /quit /connect /close /quote /help",
+		"  /mode /quit /connect /close /quote /go /help",
 		i18n.T("  /export halloy [file]   your servers as a Halloy config"),
 	}
 }
 
 func (m *Model) showHelp() {
-	m.overlay = &textOverlay{title: i18n.T("Help / shortcuts (Esc to close)"), lines: helpText()}
+	// scroll counts from the bottom; a huge value opens it at the top (the
+	// view clamps it)
+	m.overlay = &textOverlay{title: i18n.T("Help / shortcuts (Esc to close)"), lines: helpText(), scroll: 1 << 20}
 }
 
 // connectText is built on each call so it follows the active language.

@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -84,6 +85,7 @@ func (m *Model) render() string {
 	}
 	out := strings.Join(rows, "\n")
 	out = m.renderSuggestions(out, l)
+	out = m.renderPicker(out)
 	if m.menu != nil {
 		m.menu.Scroll(m.menuH())
 		r := m.menu.Rect(m.w, m.menuH())
@@ -135,17 +137,22 @@ func (m *Model) renderSidebar(l Layout) []string {
 			}
 		}
 		active := refKey(r.Ref) == refKey(m.st.Active)
-		label := fit(r.Label, w)
+		// the first ten rows show the number Alt/Ctrl+N jumps to (0 is 10)
+		num, lw := "", w
+		if i < 10 && w >= 8 {
+			num, lw = " "+strconv.Itoa((i+1)%10), w-2
+		}
+		label := fit(r.Label, lw)
 		tint := m.serverTint(r.Ref.Network)
 		switch {
 		case active:
 			// the selected row takes its server's own shade
-			out[y] = style.Foreground(serverText).Background(tint).Render(label)
+			out[y] = style.Foreground(serverText).Background(tint).Render(label + num)
 		case r.IsNetwork:
-			glyph, rest := ansi.Cut(label, 0, 2), ansi.Cut(label, 2, w)
-			out[y] = lipgloss.NewStyle().Foreground(m.channelTint(r.Ref.Network)).Render(glyph) + style.Render(rest)
+			glyph, rest := ansi.Cut(label, 0, 2), ansi.Cut(label, 2, lw)
+			out[y] = lipgloss.NewStyle().Foreground(m.channelTint(r.Ref.Network)).Render(glyph) + style.Render(rest) + dimStyle.Render(num)
 		default:
-			out[y] = style.Render(label)
+			out[y] = style.Render(label) + dimStyle.Render(num)
 		}
 	}
 	return out

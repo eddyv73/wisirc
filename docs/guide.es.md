@@ -38,17 +38,22 @@ La primera vez que ejecutas wisirc (todavía no hay `config.toml`) se abre una c
 | Tecla | Acción |
 |---|---|
 | `F1` | Menú principal |
-| `Alt+1..9` | Ir al buffer N |
+| `Ctrl+K` | Selector rápido: escribe parte del nombre de un canal, privado o servidor, `↑`/`↓` para elegir, `Enter` para ir. Lo que tenías a medio escribir se queda en la línea |
+| `Alt+1..9` / `Ctrl+1..9` | Ir al buffer N, el número pequeño que tiene al lado en la barra lateral (`0` es el décimo) |
 | `Ctrl+N` / `Ctrl+P` (o `Alt+→` / `Alt+←`) | Buffer siguiente / anterior |
 | `Alt+A` | Siguiente buffer con actividad (primero las menciones) |
 | `PgUp` / `PgDn` | Desplazar el historial |
 | `↑` / `↓` | Historial de lo que escribiste |
 | `Tab` | Completar nick |
 | `/` | Lista los comandos: sigue escribiendo para filtrar (`/w` → `/whois`), `↑`/`↓` para elegir, `Tab` o `Enter` para completarlo (un comando sin argumentos se ejecuta al momento), `Esc` para ocultarla. Funciona también desde el panel |
+| `F2` | Panel |
+| `F3` | Menú del canal o servidor activo, el mismo del clic derecho. Con un nick escrito en la línea (`Tab` lo completa), el menú de ese nick |
 | `Esc` | Cerrar menú o panel |
 | `Ctrl+C` | Salir |
 
-Comandos: `/join`, `/part`, `/msg`, `/query`, `/me`, `/nick`, `/whois`, `/topic`, `/kick`, `/ban`, `/mode`, `/quit`, `/connect`, `/close`, `/quote`, `/tema`, `/lang`, `/update`, `/exportar`, `/help`. Para enviar un texto que empieza por `/`, escribe `//`.
+Comandos: `/join`, `/part`, `/msg`, `/query`, `/me`, `/nick`, `/whois`, `/topic`, `/kick`, `/ban`, `/mode`, `/quit`, `/connect`, `/close`, `/quote`, `/ir`, `/tema`, `/lang`, `/update`, `/exportar`, `/help`. Para enviar un texto que empieza por `/`, escribe `//`.
+
+**Sin mouse.** Todo tiene tecla: `Ctrl+K` o `/ir` (`/go`) para cambiar de canal (`/ir 3` por número, `/ir dev` por nombre), `F3` para el menú del clic derecho, `F1` para el menú principal y `F2` para el panel. `Cmd+1..9` en macOS es de la terminal (cambia sus pestañas), así que nunca llega a wisirc. `Ctrl+1..9` solo llega en terminales con el protocolo de teclado de kitty (Ghostty, kitty, WezTerm, iTerm2 reciente). `Alt+1..9` en Mac necesita que Option envíe Meta/Esc+ (Terminal → Ajustes → Perfiles → Teclado, o iTerm2 → Profiles → Keys). `Ctrl+K` funciona en todas.
 
 <p align="right"><a href="#top">↑</a></p>
 

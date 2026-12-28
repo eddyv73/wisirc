@@ -32,6 +32,7 @@ const (
 	Dashboard
 	Update
 	Export
+	Go // switch buffer: Arg is a number, part of a name, or empty for the switcher
 	Error
 )
 
@@ -224,6 +225,8 @@ func Parse(input string, ctx Context) Action {
 		return send(rest)
 	case "help":
 		return Action{Kind: Help}
+	case "go", "ir", "buffer":
+		return Action{Kind: Go, Arg: rest}
 	case "panel", "dashboard":
 		return Action{Kind: Dashboard}
 	case "lang", "idioma", "language":

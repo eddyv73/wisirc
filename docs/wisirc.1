@@ -65,8 +65,14 @@ Main menu (also a click on \fB≡\fR).
 .B F2
 Dashboard (also a click on the \fBwisirc\fR title).
 .TP
-.B Alt+1..9, Ctrl+N, Ctrl+P
-Switch buffers.
+.B Ctrl+K
+Quick switcher: type part of a channel, private chat or server name, Up/Down choose, Enter goes there.
+.TP
+.B Alt+1..9, Ctrl+1..9
+Go to buffer N, the number shown next to it in the sidebar (0 is the tenth).
+.TP
+.B Ctrl+N, Ctrl+P
+Next and previous buffer.
 .TP
 .B Alt+A
 Next buffer with activity, mentions first.
@@ -80,6 +86,9 @@ Complete a nick.
 .B /
 List the commands with a short description; typing filters them, Up/Down choose, Tab or Enter completes the chosen one (and runs it if it takes no arguments), Esc hides the list.
 .TP
+.B F3
+Menu of the active channel or server, as a right click; with a nick typed in the input, that nick's menu.
+.TP
 .B Esc
 Close a menu, panel or screen.
 .SH COMMANDS
@@ -87,7 +96,7 @@ Close a menu, panel or screen.
 .br
 Without arguments it opens a screen with examples.
 .PP
-.BR /join ", " /part ", " /msg ", " /query ", " /me ", " /nick ", " /whois ", " /topic ", " /kick ", " /ban ", " /mode ", " /quote ", " /close ", " /quit
+.BR /join ", " /part ", " /msg ", " /query ", " /me ", " /nick ", " /whois ", " /topic ", " /kick ", " /ban ", " /mode ", " /quote ", " /go ", " /close ", " /quit
 .br
 The usual IRC commands.
 .PP

@@ -24,7 +24,7 @@ type suggState struct {
 
 // suggestions returns the commands to offer for the current input, or nil.
 func (m *Model) suggestions() []commands.Spec {
-	if m.menu != nil || m.overlay != nil || m.admin != nil || m.dash != nil || m.setup != nil {
+	if m.menu != nil || m.picker != nil || m.overlay != nil || m.admin != nil || m.dash != nil || m.setup != nil {
 		return nil
 	}
 	v := m.input.Value()

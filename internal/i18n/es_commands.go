@@ -26,6 +26,8 @@ func init() {
 		"Connect to a saved server or a new one":  "Conectar a un servidor guardado o a uno nuevo",
 		"Show the servers dashboard":              "Mostrar el panel de servidores",
 		"Save your servers as a Halloy config":    "Guardar tus servidores como config de Halloy",
+		"[number|name]":                           "[número|nombre]",
+		"Go to a channel or private chat":         "Ir a un canal o privado",
 		"Keys, mouse and commands":                "Teclas, mouse y comandos",
 		"Join a channel":                          "Entrar a un canal",
 		"Kick a nick from this channel":           "Expulsar a un nick de este canal",
